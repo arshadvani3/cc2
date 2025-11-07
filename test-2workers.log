@@ -1,0 +1,82 @@
+time="2025-11-06T22:33:19-08:00" level=warning msg="/Users/arshadvani/Downloads/CC-2_HM_2/docker-compose-2workers.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network cc-2_hm_2_mapreduce-network  Creating
+ Network cc-2_hm_2_mapreduce-network  Created
+ Container worker-1  Creating
+ Container worker-2  Creating
+ Container worker-2  Created
+ Container worker-1  Created
+ Container coordinator  Creating
+ Container coordinator  Created
+Attaching to coordinator, worker-1, worker-2
+coordinator  | Collecting rpyc==5.3.1
+coordinator  |   Downloading rpyc-5.3.1-py3-none-any.whl (74 kB)
+coordinator  |      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 74.0/74.0 kB 3.3 MB/s eta 0:00:00
+coordinator  | Collecting plumbum
+coordinator  |   Downloading plumbum-1.10.0-py3-none-any.whl (127 kB)
+coordinator  |      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.4/127.4 kB 8.9 MB/s eta 0:00:00
+coordinator  | Installing collected packages: plumbum, rpyc
+coordinator  | Successfully installed plumbum-1.10.0 rpyc-5.3.1
+coordinator  | WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+coordinator  | 
+coordinator  | [notice] A new release of pip is available: 23.0.1 -> 25.3
+coordinator  | [notice] To update, run: pip install --upgrade pip
+coordinator  | Dataset already exists, skipping download
+coordinator  | 
+coordinator  | ============================================================
+coordinator  | STARTING MAPREDUCE WORD COUNT
+coordinator  | ============================================================
+coordinator  | 
+coordinator  | Using 2 workers: ['worker-1', 'worker-2']
+coordinator  | Loaded 2517 characters from 1 files
+coordinator  | Split text into 2 chunks
+coordinator  | Connected to worker-1:18861
+coordinator  | Connected to worker-2:18861
+coordinator  | 
+coordinator  | === MAP PHASE ===
+coordinator  | Map phase complete. Collected 2 results
+coordinator  | 
+coordinator  | === SHUFFLE PHASE ===
+coordinator  | Shuffled 192 unique words
+coordinator  | 
+coordinator  | === REDUCE PHASE ===
+coordinator  | Reduce phase complete. Collected 2 results
+coordinator  | 
+coordinator  | === AGGREGATION PHASE ===
+coordinator  | Total unique words: 192
+coordinator  | 
+coordinator  | ============================================================
+coordinator  | TOP 20 WORDS BY FREQUENCY
+coordinator  | ============================================================
+coordinator  | 
+coordinator  | 1.	the         :    42
+coordinator  | 2.	and         :    11
+coordinator  | 3.	to          :    10
+coordinator  | 4.	of          :     7
+coordinator  | 5.	coordinator :     6
+coordinator  | 6.	dog         :     6
+coordinator  | 7.	a           :     6
+coordinator  | 8.	for         :     6
+coordinator  | 9.	workers     :     5
+coordinator  | 10.	fox         :     5
+coordinator  | 11.	lazy        :     5
+coordinator  | 12.	in          :     5
+coordinator  | 13.	reduce      :     5
+coordinator  | 14.	worker      :     4
+coordinator  | 15.	quick       :     4
+coordinator  | 16.	brown       :     4
+coordinator  | 17.	up          :     4
+coordinator  | 18.	this        :     4
+coordinator  | 19.	mapreduce   :     4
+coordinator  | 20.	word        :     4
+coordinator  | 
+coordinator  | ============================================================
+coordinator  | Elapsed Time: 0.18 seconds
+coordinator  | ============================================================
+[Kcoordinator exited with code 0
+Aborting on container exit...
+ Container coordinator  Stopping
+ Container coordinator  Stopped
+ Container worker-1  Stopping
+ Container worker-2  Stopping
+ Container worker-1  Stopped
+ Container worker-2  Stopped
