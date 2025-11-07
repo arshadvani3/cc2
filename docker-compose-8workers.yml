@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  coordinator:
+    image: python:3.9-slim
+    container_name: coordinator
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: >
+      bash -c "pip install --no-cache-dir -r requirements.txt &&
+               python coordinator.py"
+    networks:
+      - mapreduce-network
+    environment:
+      - NUM_WORKERS=8
+    depends_on:
+      - worker-1
+      - worker-2
+      - worker-3
+      - worker-4
+      - worker-5
+      - worker-6
+      - worker-7
+      - worker-8
+
+  worker-1:
+    build: .
+    container_name: worker-1
+    hostname: worker-1
+    networks:
+      - mapreduce-network
+
+  worker-2:
+    build: .
+    container_name: worker-2
+    hostname: worker-2
+    networks:
+      - mapreduce-network
+
+  worker-3:
+    build: .
+    container_name: worker-3
+    hostname: worker-3
+    networks:
+      - mapreduce-network
+
+  worker-4:
+    build: .
+    container_name: worker-4
+    hostname: worker-4
+    networks:
+      - mapreduce-network
+
+  worker-5:
+    build: .
+    container_name: worker-5
+    hostname: worker-5
+    networks:
+      - mapreduce-network
+
+  worker-6:
+    build: .
+    container_name: worker-6
+    hostname: worker-6
+    networks:
+      - mapreduce-network
+
+  worker-7:
+    build: .
+    container_name: worker-7
+    hostname: worker-7
+    networks:
+      - mapreduce-network
+
+  worker-8:
+    build: .
+    container_name: worker-8
+    hostname: worker-8
+    networks:
+      - mapreduce-network
+
+networks:
+  mapreduce-network:
+    driver: bridge
